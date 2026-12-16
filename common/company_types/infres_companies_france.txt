@@ -185,6 +185,7 @@ TRY_REPLACE:company_cgv = {
 
 	extension_building_types = {
 		building_food_industry
+		building_glassworks
 	}
 
 	possible_prestige_goods = {
@@ -200,6 +201,10 @@ TRY_REPLACE:company_cgv = {
 
 	possible = {
 		has_technology_researched = joint_stock_companies
+		any_scope_state = {
+			state_region = s:STATE_CHAMPAGNE
+			is_incorporated = yes
+		}
 		OR = {
 			has_building_levels_in_state_region = {
 				region = STATE_CHAMPAGNE
@@ -223,7 +228,7 @@ TRY_REPLACE:company_cgv = {
 	}
 
 	ai_will_do = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			state_region = s:STATE_CHAMPAGNE
 			is_incorporated = yes

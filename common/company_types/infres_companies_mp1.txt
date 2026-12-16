@@ -256,8 +256,8 @@ TRY_REPLACE:company_jiangnan_weaving_bureaus= {
 
 	building_types = {
 		building_silk_plantation
-		building_infres_silk_plantation
 		building_textile_mill
+		building_infres_silk_plantation
 	}
 
 	extension_building_types = {
@@ -297,8 +297,8 @@ TRY_REPLACE:company_jiangnan_weaving_bureaus= {
 			any_scope_building = {
 				OR = {
 					is_building_type = building_silk_plantation
-					is_building_type = building_infres_silk_plantation
 					is_building_type = building_textile_mill
+					is_building_type = building_infres_silk_plantation
 				}
 				level >= 5
 			}
@@ -311,7 +311,6 @@ TRY_REPLACE:company_jiangnan_weaving_bureaus= {
 	}
 
 	ai_will_do = {
-		has_technology_researched = chemical_bleaching
 		any_scope_state = {
 			OR = {
 				state_region = s:STATE_SUZHOU
@@ -335,6 +334,17 @@ TRY_REPLACE:company_jiangnan_weaving_bureaus= {
 			}
 		}
 		building_textile_mill = {
+			level = 5
+			state_trigger = {
+				OR = {
+					state_region = s:STATE_SUZHOU
+					state_region = s:STATE_ZHEJIANG
+					state_region = s:STATE_NANJING
+				}
+				is_incorporated = yes
+			}
+		}
+		building_infres_silk_plantation = {
 			level = 5
 			state_trigger = {
 				OR = {
@@ -762,7 +772,7 @@ TRY_REPLACE:company_gebruder_thonet = {
 # Kinkozan Sobei
 TRY_REPLACE:company_kinkozan_sobei = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/company_kinkozan_sobei.dds"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_plantation.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
 
 	flavored_company = yes
 
@@ -797,6 +807,10 @@ TRY_REPLACE:company_kinkozan_sobei = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_KANSAI
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_KANSAI
 			building = building_glassworks
@@ -937,12 +951,12 @@ TRY_REPLACE:company_ong_lung_sheng_tea_company = {
 	possible = {
 		any_scope_state = {
 			region = sr:region_south_china
+			is_incorporated = yes
 			any_scope_building = {
 				OR = {
 					is_building_type = building_tea_plantation
 					is_building_type = building_infres_tea_plantation
 				}
-
 				level >= 5
 			}
 			count >= 3
@@ -1088,7 +1102,7 @@ TRY_REPLACE:company_anglo_sicilian_sulphur_company = {
 # Mantero Seta
 TRY_REPLACE:company_mantero_seta = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/company_mantero_seta.dds"
-	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_manufacturing_light.dds"
 
 	flavored_company = yes
 
@@ -1096,8 +1110,8 @@ TRY_REPLACE:company_mantero_seta = {
 
 	building_types = {
 		building_silk_plantation
-		building_infres_silk_plantation
 		building_textile_mill
+		building_infres_silk_plantation
 	}
 
 	extension_building_types = {
@@ -1131,8 +1145,8 @@ TRY_REPLACE:company_mantero_seta = {
 			any_scope_building = {
 				OR = {
 					is_building_type = building_silk_plantation
-					is_building_type = building_infres_silk_plantation
 					is_building_type = building_textile_mill
+					is_building_type = building_infres_silk_plantation
 				}
 				level >= 5
 			}
@@ -1496,6 +1510,7 @@ TRY_REPLACE:company_john_holt = {
 TRY_REPLACE:company_imperial_ethiopian_railways = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/company_imperial_ethiopian_railways.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_railways.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -1512,36 +1527,41 @@ TRY_REPLACE:company_imperial_ethiopian_railways = {
 	}
 
 	attainable = {
+		hidden_trigger = { # Hide attainable if it's always fulfilled by possible
+			any_scope_state = {
+				state_region = s:STATE_OROMIA
+			}
+			any_scope_state = {
+				state_region = s:STATE_ERITREA
+			}
+		}
 	}
 
 	possible = {
 		has_technology_researched = railways
 		any_scope_state = {
-			region = sr:region_east_africa
+			state_region = s:STATE_OROMIA
+			is_incorporated = yes
 			has_building = building_railway
 			any_scope_building = {
 				OR = {
 					is_building_type = building_coffee_plantation
 					is_building_type = building_infres_coffee_plantation
 				}
-
 				level >= 5
 			}
 		}
 		any_scope_state = {
-			region = sr:region_east_africa
-			is_coastal = yes
-			any_scope_building = {
-				is_building_type = building_railway
-				level >= 5
-			}
+			state_region = s:STATE_ERITREA
+			is_incorporated = yes
+			has_building = building_railway
+			has_building = building_trade_center
 		}
 	}
 
 	prosperity_modifier = {
 		building_coffee_plantation_throughput_add = 0.1
 		building_livestock_ranch_throughput_add = 0.05
-
 		building_infres_coffee_plantation_throughput_add = 0.1
 		building_infres_livestock_ranch_throughput_add = 0.05
 	}
@@ -1549,7 +1569,12 @@ TRY_REPLACE:company_imperial_ethiopian_railways = {
 	ai_will_do = {
 		has_technology_researched = railways
 		any_scope_state = {
-			region = sr:region_east_africa
+			state_region = s:STATE_OROMIA
+			is_incorporated = yes
+		}
+		any_scope_state = {
+			state_region = s:STATE_ERITREA
+			is_incorporated = yes
 		}
 	}
 
@@ -1557,19 +1582,28 @@ TRY_REPLACE:company_imperial_ethiopian_railways = {
 		building_coffee_plantation = {
 			level = 5
 			state_trigger = {
-				region = sr:region_east_africa
+				state_region = s:STATE_OROMIA
+			}
+		}
+		building_railway = {
+			level = 1
+			state_trigger = {
+				OR = {
+					state_region = s:STATE_OROMIA
+					state_region = s:STATE_ERITREA
+				}
+			}
+		}
+		building_trade_center = {
+			level = 1
+			state_trigger = {
+				state_region = s:STATE_ERITREA
 			}
 		}
 		building_infres_coffee_plantation = {
 			level = 5
 			state_trigger = {
-				region = sr:region_east_africa
-			}
-		}
-		building_railway = {
-			level = 5
-			state_trigger = {
-				region = sr:region_east_africa
+				state_region = s:STATE_OROMIA
 			}
 		}
 	}

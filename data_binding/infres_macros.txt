@@ -1,0 +1,59 @@
+﻿macro = {
+	description = "Infinite resource mines"
+	definition = "InfresIsMine"
+	replace_with = "Or(Or(Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_coal_mine'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_iron_mine')), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_lead_mine'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_sulfur_mine'))), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_copper_mine'), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_gold_mine'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_gold_field'))))"
+}
+
+macro = {
+	description = "Infinite resource non-mine extraction buildings"
+	definition = "InfresIsExtractionOther"
+	replace_with = "Or(Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_logging_camp'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_rubber_plantation')), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_fishing_wharf'), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_whaling_station'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_oil_rig'))))"
+}
+
+macro = {
+	description = "All infinite resource extraction buildings"
+	definition = "InfresIsResource"
+	replace_with = "Or(InfresIsMine, InfresIsExtractionOther)"
+}
+
+macro = {
+	description = "Infinite farms, ranches, and vineyards"
+	definition = "InfresIsFarmRanch"
+	replace_with = "Or(Or(Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_wheat_farm'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_rye_farm')), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_rice_farm'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_maize_farm'))), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_millet_farm'), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_livestock_ranch'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_vineyard'))))"
+}
+
+macro = {
+	description = "Infinite plantations (part A)"
+	definition = "InfresIsPlantationA"
+	replace_with = "Or(Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_coffee_plantation'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_cotton_plantation')), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_dye_plantation'), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_opium_plantation'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_tea_plantation'))))"
+}
+
+macro = {
+	description = "Infinite plantations (part B)"
+	definition = "InfresIsPlantationB"
+	replace_with = "Or(Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_tobacco_plantation'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_sugar_plantation')), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_banana_plantation'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_silk_plantation')))"
+}
+
+macro = {
+	description = "All infinite agriculture and plantation buildings"
+	definition = "InfresIsAgriculture"
+	replace_with = "Or(InfresIsFarmRanch, Or(InfresIsPlantationA, InfresIsPlantationB))"
+}
+
+macro = {
+	description = "All infinite rural buildings"
+	definition = "InfresIsRural"
+	replace_with = "Or(InfresIsResource, InfresIsAgriculture)"
+}
+
+macro = {
+	description = "All infinite development buildings"
+	definition = "InfresIsDevelopment"
+	replace_with = "Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_construction_sector'), Or(EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_barrack'), EqualTo_string(Building.GetBuildingType.GetKey, 'building_infres_naval_fortification')))"
+}
+
+macro = {
+	description = "Whether a building is built or queued for construction"
+	definition = "InfresIsBuiltOrQueued"
+	replace_with = "Or(GreaterThan_int32(Building.GetExpansionLevel, '(int32)0'), Building.HasConstructionQueued)"
+}

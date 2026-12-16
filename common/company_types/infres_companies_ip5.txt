@@ -328,6 +328,8 @@ TRY_REPLACE:company_kharitonenko_and_son = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/company_kharitonenko_i_sin.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_farm_wheat.dds"
 
+	category = aristocrat_owned
+
 	flavored_company = yes
 
 	preferred_headquarters = { STATE_KHARKOV }
@@ -335,15 +337,14 @@ TRY_REPLACE:company_kharitonenko_and_son = {
 	building_types = {
 		building_wheat_farm
 		building_rye_farm
-
 		building_infres_wheat_farm
 		building_infres_rye_farm
 	}
 
 	extension_building_types = {
 		building_logging_camp
-		building_infres_logging_camp
 		building_art_academy
+		building_infres_logging_camp
 	}
 
 	possible_prestige_goods = {
@@ -371,6 +372,10 @@ TRY_REPLACE:company_kharitonenko_and_son = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_KHARKOV
+			is_incorporated = yes
+		}
 		OR = {
 			has_building_levels_in_state_region = {
 				region = STATE_KHARKOV

@@ -267,12 +267,23 @@ TRY_REPLACE:company_jakub_klein = {
 
 	building_types = {
 		building_logging_camp
-		building_infres_logging_camp
 		building_paper_mill
+		building_infres_logging_camp
 	}
 
 	extension_building_types = {
 		building_chemical_plant
+	}
+
+	possible_prestige_goods = {
+		prestige_good_generic_paper
+	}
+
+	prestige_goods_trigger = {
+		custom_tooltip = {
+			text = je_prestige_goods_paper_complete_tt
+			has_variable = prestige_good_generic_paper_var
+		}
 	}
 
 	potential = {
@@ -296,8 +307,8 @@ TRY_REPLACE:company_jakub_klein = {
 			any_scope_building = {
 				OR = {
 					is_building_type = building_logging_camp
-					is_building_type = building_infres_logging_camp
 					is_building_type = building_paper_mill
+					is_building_type = building_infres_logging_camp
 				}
 				level >= 5
 			}
@@ -324,13 +335,13 @@ TRY_REPLACE:company_jakub_klein = {
 				state_region = s:STATE_SLOVAKIA
 			}
 		}
-		building_infres_logging_camp = {
+		building_paper_mill = {
 			level = 5
 			state_trigger = {
 				state_region = s:STATE_SLOVAKIA
 			}
 		}
-		building_paper_mill = {
+		building_infres_logging_camp = {
 			level = 5
 			state_trigger = {
 				state_region = s:STATE_SLOVAKIA
@@ -560,6 +571,17 @@ TRY_REPLACE:company_oesterreichisch_alpine_montangesellschaft = {
 		building_railway
 	}
 
+	possible_prestige_goods = {
+		prestige_good_generic_steel
+	}
+
+	prestige_goods_trigger = {
+		custom_tooltip = {
+			text = je_prestige_goods_steel_complete_tt
+			has_variable = prestige_good_generic_steel_var
+		}
+	}
+
 	potential = {
 		has_interest_marker_in_region = sr:region_central_europe
 	}
@@ -591,8 +613,8 @@ TRY_REPLACE:company_oesterreichisch_alpine_montangesellschaft = {
 
 	prosperity_modifier = {
 		building_coal_mine_throughput_add = 0.1
-		building_infres_coal_mine_throughput_add = 0.1
 		building_railway_throughput_add = 0.05
+		building_infres_coal_mine_throughput_add = 0.1
 	}
 
 	ai_will_do = {

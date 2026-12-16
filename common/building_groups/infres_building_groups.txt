@@ -56,8 +56,6 @@ bg_infres_ranching = {
 	always_possible = yes
 	fired_pops_become_radical = no
 
-	construction_efficiency_modifier = yes
-
 	economy_of_scale_ai_factor = 2.0
 	foreign_investment_ai_factor = 0.75
 
@@ -86,8 +84,6 @@ bg_infres_plantations = {
 
 	always_possible = yes
 	fired_pops_become_radical = no
-
-	construction_efficiency_modifier = yes
 
 	economy_of_scale_ai_factor = 3.0
 	foreign_investment_ai_factor = 1.25

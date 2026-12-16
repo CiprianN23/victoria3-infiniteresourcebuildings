@@ -262,6 +262,7 @@ TRY_REPLACE:company_pernambuco_textiles = {
 TRY_REPLACE:company_fundicao_ipanema = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/brazil_fundicao_ipanema.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -303,6 +304,10 @@ TRY_REPLACE:company_fundicao_ipanema = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_SAO_PAULO
+			is_incorporated = yes
+		}
 		has_building_levels_in_state_region = {
 			region = STATE_SAO_PAULO
 			building = building_steel_mill
@@ -539,7 +544,7 @@ TRY_REPLACE:company_argentinian_wine = {
 	}
 
 	possible = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			region = sr:region_la_plata
 			is_incorporated = yes
@@ -548,7 +553,6 @@ TRY_REPLACE:company_argentinian_wine = {
 					is_building_type = building_vineyard
 					is_building_type = building_infres_vineyard
 				}
-
 				level >= 5
 			}
 			count >= 2
@@ -560,7 +564,7 @@ TRY_REPLACE:company_argentinian_wine = {
 	}
 
 	ai_will_do = {
-		has_technology_researched = central_planning
+		has_technology_researched = joint_stock_companies
 		any_scope_state = {
 			region = sr:region_la_plata
 			is_incorporated = yes
@@ -569,6 +573,13 @@ TRY_REPLACE:company_argentinian_wine = {
 
 	ai_construction_targets = {
 		building_vineyard = {
+			level = 5
+			state_trigger = {
+				region = sr:region_la_plata
+				is_incorporated = yes
+			}
+		}
+		building_infres_vineyard = {
 			level = 5
 			state_trigger = {
 				region = sr:region_la_plata

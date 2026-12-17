@@ -521,7 +521,7 @@ TRY_REPLACE:company_nicolas_portalis = {
 
 	potential = {
 		has_dlc_feature = ep1_content
-		has_interest_marker_in_region = sr:region_arabia
+		has_interest_marker_in_region = sr:region_near_east
 	}
 
 	attainable = {
@@ -533,6 +533,10 @@ TRY_REPLACE:company_nicolas_portalis = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_LEBANON
+			is_incorporated = yes
+		}
 		OR = {
 			has_building_levels_in_state_region = {
 				region = STATE_LEBANON
@@ -871,7 +875,6 @@ TRY_REPLACE:company_moscow_irrigation_company = {
 	building_types = {
 		building_cotton_plantation
 		building_rice_farm
-
 		building_infres_cotton_plantation
 		building_infres_rice_farm
 	}
@@ -879,7 +882,6 @@ TRY_REPLACE:company_moscow_irrigation_company = {
 	extension_building_types = {
 		building_wheat_farm
 		building_opium_plantation
-
 		building_infres_wheat_farm
 		building_infres_opium_plantation
 	}
@@ -897,7 +899,7 @@ TRY_REPLACE:company_moscow_irrigation_company = {
 
 	potential = {
 		has_dlc_feature = ep1_content
-		has_interest_marker_in_region = sr:region_greater_persia
+		has_interest_marker_in_region = sr:region_central_asia
 	}
 
 	attainable = {
@@ -930,6 +932,10 @@ TRY_REPLACE:company_moscow_irrigation_company = {
 				}
 			}
 		}
+		any_scope_state = {
+			state_region = s:STATE_FERGANA
+			is_incorporated = yes
+		}
 		OR = {
 			has_building_levels_in_state_region = {
 				region = STATE_FERGANA
@@ -948,8 +954,8 @@ TRY_REPLACE:company_moscow_irrigation_company = {
 
 	prosperity_modifier = {
 		building_cotton_plantation_throughput_add = 0.2
-		building_infres_cotton_plantation_throughput_add = 0.2
 		interest_group_ig_industrialists_pop_attraction_mult = 0.05
+		building_infres_cotton_plantation_throughput_add = 0.2
 	}
 
 	ai_will_do = {
@@ -1253,7 +1259,7 @@ TRY_REPLACE:company_turkish_petroleum = {
 	}
 
 	potential = {
-		has_interest_marker_in_region = sr:region_arabia
+		has_interest_marker_in_region = sr:region_near_east
 	}
 
 	attainable = {
@@ -1282,7 +1288,6 @@ TRY_REPLACE:company_turkish_petroleum = {
 					is_building_type = building_oil_rig
 					is_building_type = building_infres_oil_rig
 				}
-
 				level >= 5
 			}
 		}
@@ -1478,10 +1483,13 @@ TRY_REPLACE:company_national_iranian_oil = {
 
 	possible = {
 		has_technology_researched = pumpjacks
-		NOR = {
-			country_has_primary_culture = cu:british
-			any_scope_ally = {
+		custom_tooltip = {
+			text = company_national_iranian_oil_british_tt
+			NOR = {
 				country_has_primary_culture = cu:british
+				any_scope_ally = {
+					country_has_primary_culture = cu:british
+				}
 			}
 		}
 		custom_tooltip = {
@@ -1489,6 +1497,10 @@ TRY_REPLACE:company_national_iranian_oil = {
 			NOT = {
 				has_company = company_type:company_anglo_persian_oil
 			}
+		}
+		any_scope_state = {
+			state_region = s:STATE_KHUZESTAN
+			is_incorporated = yes
 		}
 		OR = {
 			has_building_levels_in_state_region = {

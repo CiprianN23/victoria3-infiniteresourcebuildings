@@ -19,7 +19,6 @@
 	building_types = {
 		building_wheat_farm
 		building_rye_farm
-
 		building_infres_wheat_farm
 		building_infres_rye_farm
 	}
@@ -46,7 +45,6 @@
 				OR = {
 					is_building_type = building_wheat_farm
 					is_building_type = building_rye_farm
-
 					is_building_type = building_infres_wheat_farm
 					is_building_type = building_infres_rye_farm
 				}
@@ -61,18 +59,7 @@
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_wheat_farm
-					is_building_type = building_rye_farm
-
-					is_building_type = building_infres_wheat_farm
-					is_building_type = building_infres_rye_farm
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -98,7 +85,6 @@ TRY_REPLACE:company_basic_agriculture_2 = {
 		building_rice_farm
 		building_millet_farm
 		building_maize_farm
-
 		building_infres_rice_farm
 		building_infres_millet_farm
 		building_infres_maize_farm
@@ -127,7 +113,6 @@ TRY_REPLACE:company_basic_agriculture_2 = {
 					is_building_type = building_millet_farm
 					is_building_type = building_rice_farm
 					is_building_type = building_maize_farm
-
 					is_building_type = building_infres_millet_farm
 					is_building_type = building_infres_rice_farm
 					is_building_type = building_infres_maize_farm
@@ -139,25 +124,12 @@ TRY_REPLACE:company_basic_agriculture_2 = {
 
 	prosperity_modifier = {
 		building_livestock_ranch_throughput_add = 0.1
-		building_infres_livestock_ranch_throughput_add = 0.1
 		building_food_industry_throughput_add = 0.1
+		building_infres_livestock_ranch_throughput_add = 0.1
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_millet_farm
-					is_building_type = building_rice_farm
-					is_building_type = building_maize_farm
-
-					is_building_type = building_infres_millet_farm
-					is_building_type = building_infres_rice_farm
-					is_building_type = building_infres_maize_farm
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -183,7 +155,6 @@ TRY_REPLACE:company_basic_fabrics = {
 	building_types = {
 		building_cotton_plantation
 		building_livestock_ranch
-
 		building_infres_cotton_plantation
 		building_infres_livestock_ranch
 	}
@@ -209,7 +180,6 @@ TRY_REPLACE:company_basic_fabrics = {
 				OR = {
 					is_building_type = building_cotton_plantation
 					is_building_type = building_livestock_ranch
-
 					is_building_type = building_infres_cotton_plantation
 					is_building_type = building_infres_livestock_ranch
 				}
@@ -223,18 +193,7 @@ TRY_REPLACE:company_basic_fabrics = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_cotton_plantation
-					is_building_type = building_livestock_ranch
-
-					is_building_type = building_infres_cotton_plantation
-					is_building_type = building_infres_livestock_ranch
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -258,7 +217,6 @@ TRY_REPLACE:company_basic_colonial_plantations_1 = {
 	building_types = {
 		building_opium_plantation
 		building_tea_plantation
-
 		building_infres_opium_plantation
 		building_infres_tea_plantation
 	}
@@ -285,7 +243,6 @@ TRY_REPLACE:company_basic_colonial_plantations_1 = {
 				OR = {
 					is_building_type = building_opium_plantation
 					is_building_type = building_tea_plantation
-
 					is_building_type = building_infres_opium_plantation
 					is_building_type = building_infres_tea_plantation
 				}
@@ -299,18 +256,7 @@ TRY_REPLACE:company_basic_colonial_plantations_1 = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_opium_plantation
-					is_building_type = building_tea_plantation
-
-					is_building_type = building_infres_opium_plantation
-					is_building_type = building_infres_tea_plantation
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -336,7 +282,6 @@ TRY_REPLACE:company_basic_colonial_plantations_2 = {
 		building_coffee_plantation
 		building_sugar_plantation
 		building_tobacco_plantation
-
 		building_infres_coffee_plantation
 		building_infres_sugar_plantation
 		building_infres_tobacco_plantation
@@ -365,7 +310,6 @@ TRY_REPLACE:company_basic_colonial_plantations_2 = {
 					is_building_type = building_coffee_plantation
 					is_building_type = building_sugar_plantation
 					is_building_type = building_tobacco_plantation
-
 					is_building_type = building_infres_coffee_plantation
 					is_building_type = building_infres_sugar_plantation
 					is_building_type = building_infres_tobacco_plantation
@@ -380,20 +324,7 @@ TRY_REPLACE:company_basic_colonial_plantations_2 = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_coffee_plantation
-					is_building_type = building_sugar_plantation
-					is_building_type = building_tobacco_plantation
-
-					is_building_type = building_infres_coffee_plantation
-					is_building_type = building_infres_sugar_plantation
-					is_building_type = building_infres_tobacco_plantation
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -418,7 +349,6 @@ TRY_REPLACE:company_basic_silk_and_dye = {
 	building_types = {
 		building_silk_plantation
 		building_dye_plantation
-
 		building_infres_silk_plantation
 		building_infres_dye_plantation
 	}
@@ -433,7 +363,6 @@ TRY_REPLACE:company_basic_silk_and_dye = {
 				OR = {
 					is_building_type = building_silk_plantation
 					is_building_type = building_dye_plantation
-
 					is_building_type = building_infres_silk_plantation
 					is_building_type = building_infres_dye_plantation
 				}
@@ -448,18 +377,7 @@ TRY_REPLACE:company_basic_silk_and_dye = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_silk_plantation
-					is_building_type = building_dye_plantation
-
-					is_building_type = building_infres_silk_plantation
-					is_building_type = building_infres_dye_plantation
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -484,7 +402,6 @@ TRY_REPLACE:company_basic_wine_and_fruit = {
 	building_types = {
 		building_vineyard
 		building_banana_plantation
-
 		building_infres_vineyard
 		building_infres_banana_plantation
 	}
@@ -500,7 +417,6 @@ TRY_REPLACE:company_basic_wine_and_fruit = {
 				OR = {
 					is_building_type = building_vineyard
 					is_building_type = building_banana_plantation
-
 					is_building_type = building_infres_vineyard
 					is_building_type = building_infres_banana_plantation
 				}
@@ -514,18 +430,7 @@ TRY_REPLACE:company_basic_wine_and_fruit = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_vineyard
-					is_building_type = building_banana_plantation
-
-					is_building_type = building_infres_vineyard
-					is_building_type = building_infres_banana_plantation
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -550,7 +455,6 @@ TRY_REPLACE:company_basic_fishing = {
 	building_types = {
 		building_fishing_wharf
 		building_whaling_station
-
 		building_infres_fishing_wharf
 		building_infres_whaling_station
 	}
@@ -576,7 +480,6 @@ TRY_REPLACE:company_basic_fishing = {
 				OR = {
 					is_building_type = building_fishing_wharf
 					is_building_type = building_whaling_station
-
 					is_building_type = building_infres_fishing_wharf
 					is_building_type = building_infres_whaling_station
 				}
@@ -591,18 +494,7 @@ TRY_REPLACE:company_basic_fishing = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_fishing_wharf
-					is_building_type = building_whaling_station
-
-					is_building_type = building_infres_fishing_wharf
-					is_building_type = building_infres_whaling_station
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -629,7 +521,6 @@ TRY_REPLACE:company_basic_forestry = {
 	building_types = {
 		building_logging_camp
 		building_rubber_plantation
-
 		building_infres_logging_camp
 		building_infres_rubber_plantation
 	}
@@ -644,7 +535,6 @@ TRY_REPLACE:company_basic_forestry = {
 				OR = {
 					is_building_type = building_logging_camp
 					is_building_type = building_rubber_plantation
-
 					is_building_type = building_infres_logging_camp
 					is_building_type = building_infres_rubber_plantation
 				}
@@ -659,18 +549,7 @@ TRY_REPLACE:company_basic_forestry = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_logging_camp
-					is_building_type = building_rubber_plantation
-
-					is_building_type = building_infres_logging_camp
-					is_building_type = building_infres_rubber_plantation
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -708,7 +587,6 @@ TRY_REPLACE:company_basic_oil = {
 					is_building_type = building_oil_rig
 					is_building_type = building_infres_oil_rig
 				}
-				
 				level >= 5
 			}
 		}
@@ -719,15 +597,7 @@ TRY_REPLACE:company_basic_oil = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_oil_rig
-					is_building_type = building_infres_oil_rig
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -765,7 +635,6 @@ TRY_REPLACE:company_basic_gold_mining = {
 					is_building_type = building_gold_mine
 					is_building_type = building_infres_gold_mine
 				}
-				
 				level >= 5
 			}
 		}
@@ -777,15 +646,7 @@ TRY_REPLACE:company_basic_gold_mining = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_gold_mine
-					is_building_type = building_infres_gold_mine
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -811,7 +672,6 @@ TRY_REPLACE:company_basic_metal_mining = {
 		building_iron_mine
 		building_lead_mine
 		building_copper_mine
-
 		building_infres_iron_mine
 		building_infres_lead_mine
 		building_infres_copper_mine
@@ -829,7 +689,6 @@ TRY_REPLACE:company_basic_metal_mining = {
 					is_building_type = building_iron_mine
 					is_building_type = building_lead_mine
 					is_building_type = building_copper_mine
-
 					is_building_type = building_infres_iron_mine
 					is_building_type = building_infres_lead_mine
 					is_building_type = building_infres_copper_mine
@@ -845,20 +704,7 @@ TRY_REPLACE:company_basic_metal_mining = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_iron_mine
-					is_building_type = building_lead_mine
-					is_building_type = building_copper_mine
-
-					is_building_type = building_infres_iron_mine
-					is_building_type = building_infres_lead_mine
-					is_building_type = building_infres_copper_mine
-				}
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }
 
@@ -883,7 +729,6 @@ TRY_REPLACE:company_basic_mineral_mining = {
 	building_types = {
 		building_sulfur_mine
 		building_coal_mine
-
 		building_infres_sulfur_mine
 		building_infres_coal_mine
 	}
@@ -899,7 +744,6 @@ TRY_REPLACE:company_basic_mineral_mining = {
 				OR = {
 					is_building_type = building_sulfur_mine
 					is_building_type = building_coal_mine
-
 					is_building_type = building_infres_sulfur_mine
 					is_building_type = building_infres_coal_mine
 				}
@@ -913,18 +757,7 @@ TRY_REPLACE:company_basic_mineral_mining = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_sulfur_mine
-					is_building_type = building_coal_mine
-
-					is_building_type = building_infres_sulfur_mine
-					is_building_type = building_infres_coal_mine
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -954,7 +787,6 @@ TRY_REPLACE:company_basic_food = {
 	extension_building_types = {
 		building_livestock_ranch
 		building_wheat_farm
-
 		building_infres_livestock_ranch
 		building_infres_wheat_farm
 	}
@@ -985,13 +817,7 @@ TRY_REPLACE:company_basic_food = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				is_building_type = building_food_industry
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1047,13 +873,7 @@ TRY_REPLACE:company_basic_paper = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				is_building_type = building_paper_mill
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1082,7 +902,6 @@ TRY_REPLACE:company_basic_home_goods = {
 	extension_building_types = {
 		building_logging_camp
 		building_lead_mine
-
 		building_infres_logging_camp
 		building_infres_lead_mine
 	}
@@ -1116,16 +935,7 @@ TRY_REPLACE:company_basic_home_goods = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				OR = {
-					is_building_type = building_glassworks
-					is_building_type = building_furniture_manufactory
-				}
-				level >= 3
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1153,7 +963,6 @@ TRY_REPLACE:company_basic_textiles = {
 	extension_building_types = {
 		building_cotton_plantation
 		building_silk_plantation
-
 		building_infres_cotton_plantation
 		building_infres_silk_plantation
 	}
@@ -1184,13 +993,7 @@ TRY_REPLACE:company_basic_textiles = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				is_building_type = building_textile_mill
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1229,7 +1032,6 @@ TRY_REPLACE:company_basic_steel = {
 	extension_building_types = {
 		building_iron_mine
 		building_coal_mine
-
 		building_infres_iron_mine
 		building_infres_coal_mine
 	}
@@ -1249,13 +1051,7 @@ TRY_REPLACE:company_basic_steel = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				is_building_type = building_steel_mill
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1300,13 +1096,7 @@ TRY_REPLACE:company_basic_shipyards = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				is_building_type = building_shipyard
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1367,16 +1157,7 @@ TRY_REPLACE:company_basic_chemicals = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				OR = {
-					is_building_type = building_chemical_plant
-					is_building_type = building_synthetics_plant
-				}
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1404,8 +1185,8 @@ TRY_REPLACE:company_basic_munitions = {
 
 	extension_building_types = {
 		building_sulfur_mine
-		building_infres_sulfur_mine
 		building_steel_mill
+		building_infres_sulfur_mine
 	}
 
 	possible_prestige_goods = {
@@ -1437,16 +1218,7 @@ TRY_REPLACE:company_basic_munitions = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			is_incorporated = yes
-			any_scope_building = {
-				OR = {
-					is_building_type = building_munition_plant
-					is_building_type = building_explosives_factory
-				}
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1475,7 +1247,6 @@ TRY_REPLACE:company_basic_electrics = {
 		building_copper_mine
 		building_iron_mine
 		building_rubber_plantation
-
 		building_infres_copper_mine
 		building_infres_iron_mine
 		building_infres_rubber_plantation
@@ -1495,12 +1266,7 @@ TRY_REPLACE:company_basic_electrics = {
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				is_building_type = building_electrics_industry
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }
 
@@ -1544,18 +1310,10 @@ TRY_REPLACE:company_construction_power_bloc = {
 
 	prosperity_modifier = {
 		building_construction_sector_throughput_add = 0.2
+		building_infres_construction_sector_throughput_add = 0.2
 	}
 
 	ai_will_do = {
-		any_scope_state = {
-			any_scope_building = {
-				OR = {
-					is_building_type = building_steel_mill
-					is_building_type = building_tooling_workshop
-					is_building_type = building_glassworks
-				}
-				level >= 5
-			}
-		}
+		always = yes
 	}
 }

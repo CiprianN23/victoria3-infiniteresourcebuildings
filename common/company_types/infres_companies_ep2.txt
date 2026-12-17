@@ -440,7 +440,6 @@ TRY_REPLACE:company_broken_hill_proprietary_company = {
 	building_types = {
 		building_gold_mine
 		building_copper_mine
-
 		building_infres_gold_mine
 		building_infres_copper_mine
 	}
@@ -477,11 +476,11 @@ TRY_REPLACE:company_broken_hill_proprietary_company = {
 		s:STATE_NEW_SOUTH_WALES = {
 			any_scope_state = {
 				owner = root
+				is_incorporated = yes
 				any_scope_building = {
 					OR = {
 						is_building_type = building_gold_mine
 						is_building_type = building_copper_mine
-
 						is_building_type = building_infres_gold_mine
 						is_building_type = building_infres_copper_mine
 					}
@@ -511,6 +510,12 @@ TRY_REPLACE:company_broken_hill_proprietary_company = {
 			}
 		}
 		building_copper_mine = {
+			level = 5
+			state_trigger = {
+				state_region = s:STATE_NEW_SOUTH_WALES
+			}
+		}
+		building_infres_gold_mine = {
 			level = 5
 			state_trigger = {
 				state_region = s:STATE_NEW_SOUTH_WALES
@@ -546,8 +551,8 @@ TRY_REPLACE:company_ramirez = {
 
 	extension_building_types = {
 		building_whaling_station
-		building_infres_whaling_station
 		building_port
+		building_infres_whaling_station
 	}
 
 	possible_prestige_goods = {
@@ -581,6 +586,7 @@ TRY_REPLACE:company_ramirez = {
 		s:STATE_ALENTEJO = {
 			any_scope_state = {
 				owner = root
+				is_incorporated = yes
 				any_scope_building = {
 					is_building_type = building_food_industry
 					level >= 5
@@ -590,7 +596,6 @@ TRY_REPLACE:company_ramirez = {
 						is_building_type = building_fishing_wharf
 						is_building_type = building_infres_fishing_wharf
 					}
-
 				}
 			}
 		}
@@ -615,6 +620,12 @@ TRY_REPLACE:company_ramirez = {
 			}
 		}
 		building_fishing_wharf = {
+			level = 1
+			state_trigger = {
+				state_region = s:STATE_ALENTEJO
+			}
+		}
+		building_infres_fishing_wharf = {
 			level = 1
 			state_trigger = {
 				state_region = s:STATE_ALENTEJO
@@ -762,6 +773,7 @@ TRY_REPLACE:company_siam_electrical_company_limited = {
 		s:STATE_BANGKOK = {
 			any_scope_state = {
 				owner = root
+				is_incorporated = yes
 				any_scope_building = {
 					is_building_type = building_power_plant
 					level >= 5
@@ -772,8 +784,8 @@ TRY_REPLACE:company_siam_electrical_company_limited = {
 
 	prosperity_modifier = {
 		building_rice_farm_throughput_add = 0.1
-		building_infres_rice_farm_throughput_add = 0.1
 		interest_group_ig_landowners_approval_add = 3
+		building_infres_rice_farm_throughput_add = 0.1
 	}
 
 	ai_will_do = {
@@ -814,8 +826,8 @@ TRY_REPLACE:company_van_vlissingen_en_dudok_van_heel = {
 	extension_building_types = {
 		building_steel_mill
 		building_iron_mine
-		building_infres_iron_mine
 		building_automotive_industry
+		building_infres_iron_mine
 	}
 
 	possible_prestige_goods = {
@@ -843,6 +855,7 @@ TRY_REPLACE:company_van_vlissingen_en_dudok_van_heel = {
 		s:STATE_HOLLAND = {
 			any_scope_state = {
 				owner = root
+				is_incorporated = yes
 				any_scope_building = {
 					is_building_type = building_motor_industry
 					level >= 5
@@ -853,9 +866,10 @@ TRY_REPLACE:company_van_vlissingen_en_dudok_van_heel = {
 
 	prosperity_modifier = {
 		building_sugar_plantation_throughput_add = 0.1
-		building_infres_sugar_plantation_throughput_add = 0.1
 		building_construction_sector_throughput_add = 0.05
 		state_infrastructure_from_population_mult = 0.05
+		building_infres_sugar_plantation_throughput_add = 0.1
+		building_infres_construction_sector_throughput_add = 0.05
 	}
 
 	ai_will_do = {
@@ -1125,7 +1139,6 @@ TRY_REPLACE:company_noda_shoyu = {
 	extension_building_types = {
 		building_rice_farm
 		building_vineyard
-
 		building_infres_rice_farm
 		building_infres_vineyard
 	}
@@ -1153,6 +1166,7 @@ TRY_REPLACE:company_noda_shoyu = {
 		s:STATE_KANTO = {
 			any_scope_state = {
 				owner = root
+				is_incorporated = yes
 				any_scope_building = {
 					is_building_type = building_food_industry
 					level >= 5

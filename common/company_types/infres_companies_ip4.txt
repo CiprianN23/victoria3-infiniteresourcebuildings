@@ -9,11 +9,12 @@ TRY_REPLACE:company_douro_wine_company = {
 
 	building_types = {
 		building_vineyard
+		building_port
 		building_infres_vineyard
-		building_food_industry
 	}
 
 	extension_building_types = {
+		building_food_industry
 		building_glassworks
 	}
 
@@ -35,6 +36,10 @@ TRY_REPLACE:company_douro_wine_company = {
 	}
 
 	possible = {
+		any_scope_state = {
+			state_region = s:STATE_ENTRE_DOURO_E_MINHO
+			is_incorporated = yes
+		}
 		OR = {
 			has_building_levels_in_state_region = {
 				region = STATE_ENTRE_DOURO_E_MINHO
@@ -667,14 +672,13 @@ TRY_REPLACE:company_pedro_domecq = {
 
 	building_types = {
 		building_vineyard
-		building_infres_vineyard
 		building_food_industry
+		building_infres_vineyard
 	}
 
 	extension_building_types = {
 		building_rice_farm
 		building_livestock_ranch
-
 		building_infres_rice_farm
 		building_infres_livestock_ranch
 	}
@@ -702,11 +706,13 @@ TRY_REPLACE:company_pedro_domecq = {
 				region = STATE_LOWER_ANDALUSIA
 				building = building_vineyard
 				levels >= 5
+				is_incorporated = yes
 			}
 			has_building_levels_in_state_region = {
 				region = STATE_LOWER_ANDALUSIA
 				building = building_infres_vineyard
 				levels >= 5
+				is_incorporated = yes
 			}
 		}
 	}

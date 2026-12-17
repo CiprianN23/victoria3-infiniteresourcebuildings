@@ -1,0 +1,865 @@
+# Categorize and fold Infinite Resources Buildings in State Panel Buildings tab.
+# Based on Vanilla 1.15.3 states_panel_buildings.gui and CMF 1.68.2 gui/00_com_gui_state_buildings.gui (preserves CMF hooks).
+@panel_width_minus_10 = 530
+@panel_width = 540
+@panel_width_half = 270
+@panel_width_plus_10 = 550
+@panel_width_plus_14 = 554
+@panel_width_plus_14_half = 277
+@panel_width_plus_20 = 560
+@panel_width_plus_30 = 570
+@panel_width_plus_70 = 610
+
+types infres_state_panel_buildings_overwrites {
+	type state_panel_buildings_content = flowcontainer {
+		ignoreinvisible = yes
+		direction = vertical
+		using = default_list_position
+		spacing = 10
+
+		default_header_2texts = {
+			visible = no
+			blockoverride "text1" {
+				text = "BUILDINGS"
+			}
+		}
+
+		default_header = {
+			blockoverride "text" {
+				text = "URBAN_PART_OF_STATE"
+			}
+
+			# grid/list toggle
+			button_icon_round_toggle = {
+				size = { 29 29 }
+				parentanchor = right|vcenter
+				position = { -10 0 }
+
+				blockoverride "on_click" {
+					onclick = "[GetVariableSystem.Toggle('buildings_list')]"
+				}
+				blockoverride "view_1" {
+					visible = "[Not(GetVariableSystem.Exists('buildings_list'))]"
+				}
+				blockoverride "view_2" {
+					visible = "[GetVariableSystem.Exists('buildings_list')]"
+				}
+				blockoverride "icon_1" {
+					texture = "gfx/interface/buttons/button_icons/grid.dds"
+				}
+				blockoverride "icon_2" {
+					texture = "gfx/interface/buttons/button_icons/list.dds"
+				}
+				blockoverride "tooltip_1" {
+					tooltip = "TOOLTIP_VIEW_LIST"
+				}
+				blockoverride "tooltip_2" {
+					tooltip = "TOOLTIP_VIEW_GRID"
+				}
+			}
+		}
+
+		### URBAN BUILDINGS
+		flowcontainer = {
+			parentanchor = hcenter
+			direction = vertical
+			visible = "[Not(GetVariableSystem.Exists('buildings_list'))]"
+			using = default_content_fade
+			spacing = 10
+
+			flowcontainer = {
+				parentanchor = hcenter
+				direction = vertical
+
+				divider_clean = {}
+
+				header_building_item = {
+					datacontext = "[StatesPanel.AccessBuilding('building_urban_center')]"
+
+					tooltip_enabled = "[Not(RightClickMenuManager.IsConstructionAmountMenuOpenFor( Building.Self ))]"
+					tooltipwidget = {
+						FancyTooltip_Building = {}
+					}
+
+					blockoverride "text" {
+						text = "TOTAL_URBAN_CENTERS"
+					}
+				}
+
+				divider_clean = {
+					visible = "[GreaterThan_int32(StatesPanel.AccessBuilding('building_trade_center').GetExpansionLevel, '(int32)0')]"
+				}
+
+				header_building_item = {
+					visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+					datacontext = "[StatesPanel.AccessBuilding('building_trade_center')]"
+
+					tooltipwidget = {
+						FancyTooltip_Building = {}
+					}
+
+					blockoverride "text" {
+						text = "TOTAL_TRADE_CENTER"
+					}
+				}
+
+				divider_clean = {
+					visible = "[GreaterThan_int32(StatesPanel.AccessBuilding('building_manor_house').GetExpansionLevel, '(int32)0')]"
+				}
+
+				header_building_item = {
+					visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+					datacontext = "[StatesPanel.AccessBuilding('building_manor_house')]"
+
+					tooltipwidget = {
+						FancyTooltip_Building = {}
+					}
+
+					blockoverride "text" {
+						text = "TOTAL_MANOR_HOUSE"
+					}
+				}
+
+				divider_clean = {
+					visible = "[GreaterThan_int32(StatesPanel.AccessBuilding('building_financial_district').GetExpansionLevel, '(int32)0')]"
+				}
+
+				header_building_item = {
+					visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+					datacontext = "[StatesPanel.AccessBuilding('building_financial_district')]"
+
+					tooltipwidget = {
+						FancyTooltip_Building = {}
+					}
+
+					blockoverride "text" {
+						text = "TOTAL_FINANCIAL_DISTRICT"
+					}
+				}
+
+				com_owner_building_header_list = {}
+
+				divider_clean = {}
+			}
+
+			### URBAN BUILDINGS
+			container = {
+				datamodel = "[State.AccessCappedRuralBuildings]"
+
+				dynamicgridbox = {
+					name = "urban_building_list"
+					datamodel = "[State.AccessUrbanBuildings]"
+					datamodel_wrap = 4
+					flipdirection = yes
+
+					item = {
+						building_item = {}
+					}
+				}
+
+				widget = {
+					size = { 135 180 }
+					visible = "[GetPlayer.HasForeignInvestmentRights(State.GetOwner)]"
+					enabled = "[GreaterThan_int32( StatesPanel.AccessState.GetNumConstructableUrbanBuildings,'(int32)0')]"
+					position = "[StatesPanel.CalcBuildUrbanBuildingsButtonPosition]"
+
+					button_icon_plus_square = {
+						enabled = "[Not(IsDataModelEmpty(StatesPanel.GetState.GetPotentialUrbanBuildings))]"
+						size = { 135 170 }
+						tooltip = "BUILD_URBAN_BUILDING"
+						onclick = "[StatesPanel.ToggleBuildUrbanBuildingsMenu(PdxGuiWidget.AccessSelf)]"
+
+						blockoverride "icon_size" {
+							size = { 80 80 }
+						}
+					}
+
+					textbox = {
+						using = fontsize_mega
+						raw_text = "#BOLD [StatesPanel.AccessState.GetNumConstructableUrbanBuildings|+]#!"
+						parentanchor = right
+						align = hcenter|nobaseline
+						autoresize = yes
+						position = { -12 4 }
+
+						background = {
+							using = blurry_dark_background
+						}
+					}
+				}
+			}
+		}
+
+		### URBAN BUILDINGS LIST VERSION
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('buildings_list')]"
+			parentanchor = hcenter
+			direction = vertical
+			using = default_content_fade
+
+			buildings_list_item = {
+				datacontext = "[StatesPanel.AccessBuilding('building_urban_center')]"
+			}
+
+			buildings_list_item = {
+				visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+				datacontext = "[StatesPanel.AccessBuilding('building_trade_center')]"
+			}
+
+			buildings_list_item = {
+				visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+				datacontext = "[StatesPanel.AccessBuilding('building_manor_house')]"
+			}
+
+			buildings_list_item = {
+				visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+				datacontext = "[StatesPanel.AccessBuilding('building_financial_district')]"
+			}
+
+			com_owner_building_list = {}
+
+			buildings_list = {
+				blockoverride "datamodel" {
+					datamodel = "[State.AccessUrbanBuildings]"
+				}
+			}
+
+			button_icon_plus_square = {
+				visible = "[State.GetCountry.IsLocalPlayer]"
+				enabled = "[GreaterThan_int32( StatesPanel.AccessState.GetNumConstructableUrbanBuildings,'(int32)0')]"
+				size = { @panel_width 45 }
+				tooltip = "BUILD_URBAN_BUILDING"
+				onclick = "[StatesPanel.ToggleBuildUrbanBuildingsMenu(PdxGuiWidget.AccessSelf)]"
+				blockoverride "icon_size" {
+					size = { 45 100% }
+				}
+
+				textbox = {
+					using = fontsize_large
+					raw_text = "#BOLD [StatesPanel.AccessState.GetNumConstructableUrbanBuildings|+]#!"
+					parentanchor = right
+					align = hcenter|nobaseline
+					autoresize = yes
+					position = { -10 2 }
+
+					background = {
+						using = blurry_dark_background
+					}
+				}
+			}
+		}
+
+		### RESOURCE BUILDINGS
+		default_header = {
+			visible = "[Or(Not(IsDataModelEmpty(State.AccessCappedRuralBuildings)), Not(IsDataModelEmpty(State.AccessUncappedRuralBuildings)))]"
+			blockoverride "text" {
+				text = "RESOURCE"
+			}
+		}
+
+		flowcontainer = {
+			visible = "[And(Not(GetVariableSystem.Exists('buildings_list')), Or(Not(IsDataModelEmpty(State.AccessCappedRuralBuildings)), Not(IsDataModelEmpty(State.AccessUncappedRuralBuildings))))]"
+			parentanchor = hcenter
+			minimumsize = { @panel_width -1 }
+			direction = vertical
+			spacing = 5
+			ignoreinvisible = yes
+			using = default_content_fade
+
+			fixedgridbox = {
+				visible = "[Not(IsDataModelEmpty(State.AccessCappedRuralBuildings))]"
+				datamodel = "[State.AccessCappedRuralBuildings]"
+				addcolumn = 135
+				addrow = 210
+				datamodel_wrap = 4
+				flipdirection = yes
+
+				item = {
+					building_item = {}
+				}
+			}
+
+			flowcontainer = {
+				direction = horizontal
+				wrap_count = 4
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				maximumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					building_item = {
+						visible = "[And(InfresIsResource, InfresIsBuiltOrQueued)]"
+					}
+				}
+			}
+
+			section_header_button = {
+				blockoverride "layout" {
+					parentanchor = hcenter
+					size = { @panel_width 34 }
+				}
+				blockoverride "left_text" {
+					text = "INFRES_FOLD_RESOURCE"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('infres_expand_resource')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[Not(GetVariableSystem.Exists('infres_expand_resource'))]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('infres_expand_resource')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetVariableSystem.Exists('infres_expand_resource')]"
+				direction = horizontal
+				wrap_count = 4
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				maximumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					building_item = {
+						visible = "[And(InfresIsResource, Not(InfresIsBuiltOrQueued))]"
+					}
+				}
+			}
+		}
+
+		### RESOURCE LIST VERSION
+		flowcontainer = {
+			visible = "[And(GetVariableSystem.Exists('buildings_list'), Or(Not(IsDataModelEmpty(State.AccessCappedRuralBuildings)), Not(IsDataModelEmpty(State.AccessUncappedRuralBuildings))))]"
+			using = default_content_fade
+			parentanchor = hcenter
+			minimumsize = { @panel_width -1 }
+			direction = vertical
+			spacing = 5
+			ignoreinvisible = yes
+
+			buildings_list = {
+				visible = "[Not(IsDataModelEmpty(State.AccessCappedRuralBuildings))]"
+				blockoverride "datamodel" {
+					datamodel = "[State.AccessCappedRuralBuildings]"
+				}
+			}
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[And(InfresIsResource, InfresIsBuiltOrQueued)]"
+					}
+				}
+			}
+
+			section_header_button = {
+				blockoverride "layout" {
+					parentanchor = hcenter
+					size = { @panel_width 34 }
+				}
+				blockoverride "left_text" {
+					text = "INFRES_FOLD_RESOURCE"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('infres_expand_resource')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[Not(GetVariableSystem.Exists('infres_expand_resource'))]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('infres_expand_resource')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetVariableSystem.Exists('infres_expand_resource')]"
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[And(InfresIsResource, Not(InfresIsBuiltOrQueued))]"
+					}
+				}
+			}
+		}
+
+		### AGRICULTURE
+		default_header = {
+			blockoverride "text" {
+				text = "AGRICULTURE"
+			}
+		}
+
+		flowcontainer = {
+			visible = "[Not(GetVariableSystem.Exists('buildings_list'))]"
+			using = default_content_fade
+			minimumsize = { @panel_width -1 }
+			using = default_list_position
+			direction = vertical
+			spacing = 10
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				parentanchor = hcenter
+				direction = vertical
+
+				divider_clean = {}
+
+				### UNUSED ARABLE LAND
+				header_building_item = {
+					datacontext = "[StatesPanel.AccessSubsistenceBuilding]"
+
+					tooltipwidget = {
+						FancyTooltip_Building = {}
+					}
+
+					blockoverride "text" {
+						text = "UNUSED_ARABLE"
+					}
+
+					blockoverride "building_levels_textbox" {
+						flowcontainer = {
+							parentanchor = vcenter
+							textbox = {
+								parentanchor = vcenter
+								align = nobaseline
+								autoresize = yes
+								using = fontsize_xl
+								default_format = "#tooltippable"
+								using = tooltip_ne
+								tooltip = "LAND_TEXT_TOOLTIP"
+								text = "[Building.GetState.GetNumBaseFreeArableLand]"
+							}
+
+							widget = { size = { 5 5 } }
+
+							textbox = {
+								parentanchor = vcenter
+								visible = "[GreaterThan_int32(Building.GetState.GetNumArableLandReservedForSubsistence,'(int32)0')]"
+								align = nobaseline
+								autoresize = yes
+								text = "UNDEVELOPED_ARABLE_LAND"
+							}
+						}
+					}
+				}
+
+				divider_clean = {}
+			}
+
+			flowcontainer = {
+				direction = horizontal
+				wrap_count = 4
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				maximumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					building_item = {
+						visible = "[Not(InfresIsRural)]"
+					}
+				}
+			}
+
+			flowcontainer = {
+				direction = horizontal
+				wrap_count = 4
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				maximumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					building_item = {
+						visible = "[And(InfresIsAgriculture, InfresIsBuiltOrQueued)]"
+					}
+				}
+			}
+
+			section_header_button = {
+				blockoverride "layout" {
+					parentanchor = hcenter
+					size = { @panel_width 34 }
+				}
+				blockoverride "left_text" {
+					text = "INFRES_FOLD_AGRICULTURE"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('infres_expand_agriculture')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[Not(GetVariableSystem.Exists('infres_expand_agriculture'))]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('infres_expand_agriculture')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetVariableSystem.Exists('infres_expand_agriculture')]"
+				direction = horizontal
+				wrap_count = 4
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				maximumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					building_item = {
+						visible = "[And(InfresIsAgriculture, Not(InfresIsBuiltOrQueued))]"
+					}
+				}
+			}
+		}
+
+		### AGRICULTURE LIST VERSION
+		flowcontainer = {
+			direction = vertical
+			using = default_list_position
+			visible = "[GetVariableSystem.Exists('buildings_list')]"
+			using = default_content_fade
+			minimumsize = { @panel_width -1 }
+			spacing = 5
+			ignoreinvisible = yes
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[Not(InfresIsRural)]"
+					}
+				}
+			}
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[And(InfresIsAgriculture, InfresIsBuiltOrQueued)]"
+					}
+				}
+			}
+
+			buildings_list_item = {
+				datacontext = "[StatesPanel.AccessSubsistenceBuilding]"
+			}
+
+			section_header_button = {
+				blockoverride "layout" {
+					parentanchor = hcenter
+					size = { @panel_width 34 }
+				}
+				blockoverride "left_text" {
+					text = "INFRES_FOLD_AGRICULTURE"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('infres_expand_agriculture')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[Not(GetVariableSystem.Exists('infres_expand_agriculture'))]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('infres_expand_agriculture')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetVariableSystem.Exists('infres_expand_agriculture')]"
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessUncappedRuralBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[And(InfresIsAgriculture, Not(InfresIsBuiltOrQueued))]"
+					}
+				}
+			}
+		}
+
+		### DEVELOPMENT
+		default_header = {
+			blockoverride "text" {
+				text = "INFRA_PART_OF_STATE"
+			}
+		}
+
+		state_panel_button_unclickable = {
+			visible = "[Not(GetVariableSystem.Exists('buildings_list'))]"
+			using = default_list_position
+			using = default_content_fade
+
+			container = {
+				minimumsize = { @panel_width -1 }
+				resizeparent = yes
+
+				flowcontainer = {
+					direction = vertical
+					spacing = 10
+					ignoreinvisible = yes
+
+					flowcontainer = {
+						parentanchor = hcenter
+						direction = vertical
+
+						divider_clean = {
+							visible = no
+						}
+
+						header_building_item = {
+							visible = no
+							datacontext = "[StatesPanel.AccessBuilding('building_barrack')]"
+
+							tooltipwidget = {
+								FancyTooltip_Building = {}
+							}
+
+							blockoverride "text" {
+								text = "TOTAL_BARRACKS"
+							}
+						}
+
+						divider_clean = {}
+
+						header_building_item = {
+							datacontext = "[StatesPanel.AccessBuilding('building_conscription_center')]"
+
+							tooltipwidget = {
+								FancyTooltip_Building = {}
+							}
+
+							blockoverride "text" {
+								text = "TOTAL_CONSCRIPTION_CENTER"
+							}
+						}
+
+						divider_clean = {}
+
+						header_building_item = {
+							visible = no
+							datacontext = "[StatesPanel.AccessBuilding('building_naval_administration')]"
+
+							tooltipwidget = {
+								FancyTooltip_Building = {}
+							}
+
+							blockoverride "text" {
+								text = "TOTAL_NAVAL_ADMINISTRATION"
+							}
+						}
+
+						divider_clean = {
+							visible = no
+						}
+					}
+
+					flowcontainer = {
+						direction = horizontal
+						wrap_count = 4
+						ignoreinvisible = yes
+						minimumsize = { @panel_width -1 }
+						maximumsize = { @panel_width -1 }
+						datamodel = "[State.AccessDevelopmentBuildings]"
+
+						item = {
+							building_item = {
+								visible = "[Not(InfresIsDevelopment)]"
+							}
+						}
+					}
+
+					flowcontainer = {
+						direction = horizontal
+						wrap_count = 4
+						ignoreinvisible = yes
+						minimumsize = { @panel_width -1 }
+						maximumsize = { @panel_width -1 }
+						datamodel = "[State.AccessDevelopmentBuildings]"
+
+						item = {
+							building_item = {
+								visible = "[And(InfresIsDevelopment, InfresIsBuiltOrQueued)]"
+							}
+						}
+					}
+
+					section_header_button = {
+						blockoverride "layout" {
+							parentanchor = hcenter
+							size = { @panel_width 34 }
+						}
+						blockoverride "left_text" {
+							text = "INFRES_FOLD_DEVELOPMENT"
+						}
+						blockoverride "onclick" {
+							onclick = "[GetVariableSystem.Toggle('infres_expand_development')]"
+						}
+						blockoverride "onclick_showmore" {
+							visible = "[Not(GetVariableSystem.Exists('infres_expand_development'))]"
+						}
+						blockoverride "onclick_showless" {
+							visible = "[GetVariableSystem.Exists('infres_expand_development')]"
+						}
+					}
+
+					flowcontainer = {
+						visible = "[GetVariableSystem.Exists('infres_expand_development')]"
+						direction = horizontal
+						wrap_count = 4
+						ignoreinvisible = yes
+						minimumsize = { @panel_width -1 }
+						maximumsize = { @panel_width -1 }
+						datamodel = "[State.AccessDevelopmentBuildings]"
+
+						item = {
+							building_item = {
+								visible = "[And(InfresIsDevelopment, Not(InfresIsBuiltOrQueued))]"
+							}
+						}
+					}
+				}
+			}
+		}
+
+		### DEVELOPMENT LIST VERSION
+		flowcontainer = {
+			visible = "[GetVariableSystem.Exists('buildings_list')]"
+			using = default_content_fade
+			margin_top = 5
+			margin_bottom = 10
+			direction = vertical
+			parentanchor = hcenter
+			minimumsize = { @panel_width -1 }
+			spacing = 5
+			ignoreinvisible = yes
+
+			buildings_list_item = {
+				datacontext = "[StatesPanel.AccessBuilding('building_conscription_center')]"
+			}
+
+			buildings_list_item = {
+				datacontext = "[StatesPanel.AccessBuilding('building_naval_administration')]"
+			}
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessDevelopmentBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[Not(InfresIsDevelopment)]"
+					}
+				}
+			}
+
+			flowcontainer = {
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessDevelopmentBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[And(InfresIsDevelopment, InfresIsBuiltOrQueued)]"
+					}
+				}
+			}
+
+			section_header_button = {
+				blockoverride "layout" {
+					parentanchor = hcenter
+					size = { @panel_width 34 }
+				}
+				blockoverride "left_text" {
+					text = "INFRES_FOLD_DEVELOPMENT"
+				}
+				blockoverride "onclick" {
+					onclick = "[GetVariableSystem.Toggle('infres_expand_development')]"
+				}
+				blockoverride "onclick_showmore" {
+					visible = "[Not(GetVariableSystem.Exists('infres_expand_development'))]"
+				}
+				blockoverride "onclick_showless" {
+					visible = "[GetVariableSystem.Exists('infres_expand_development')]"
+				}
+			}
+
+			flowcontainer = {
+				visible = "[GetVariableSystem.Exists('infres_expand_development')]"
+				direction = vertical
+				ignoreinvisible = yes
+				minimumsize = { @panel_width -1 }
+				datamodel = "[State.AccessDevelopmentBuildings]"
+
+				item = {
+					buildings_list_item = {
+						visible = "[And(InfresIsDevelopment, Not(InfresIsBuiltOrQueued))]"
+					}
+				}
+			}
+		}
+	}
+
+	type com_owner_building_header_list = container {
+		visible = "[DataModelHasItems(GetGlobalList('com_custom_owner_buildings'))]"
+		datamodel = "[GetGlobalList('com_custom_owner_buildings')]"
+
+		item = {
+			container = {
+				datacontext = "[StatesPanel.AccessBuilding(Scope.GetBuildingType.GetKey)]"
+				divider_clean = {
+					visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+				}
+
+				header_building_item = {
+					visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+
+					tooltipwidget = {
+						FancyTooltip_Building = {}
+					}
+
+					blockoverride "text" {
+						text = com_gui_total_building
+					}
+				}
+			}
+		}
+	}
+
+	type com_owner_building_list = container {
+		visible = "[DataModelHasItems(GetGlobalList('com_custom_owner_buildings'))]"
+		datamodel = "[GetGlobalList('com_custom_owner_buildings')]"
+
+		item = {
+			container = {
+				datacontext = "[StatesPanel.AccessBuilding(Scope.GetBuildingType.GetKey)]"
+				buildings_list_item = {
+					visible = "[GreaterThan_int32(Building.GetExpansionLevel, '(int32)0')]"
+				}
+			}
+		}
+	}
+}

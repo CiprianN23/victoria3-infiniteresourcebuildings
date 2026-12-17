@@ -2,6 +2,7 @@
 TRY_REPLACE:company_kaiping_mining = {
 	icon = "gfx/interface/icons/company_icons/historical_company_icons/chinese_kaiping_mining_company.dds"
 	background = "gfx/interface/icons/company_icons/company_backgrounds/comp_illu_mining.dds"
+	category = bureaucrat_owned
 
 	flavored_company = yes
 
@@ -9,14 +10,13 @@ TRY_REPLACE:company_kaiping_mining = {
 
 	building_types = {
 		building_coal_mine
-		building_infres_coal_mine
 		building_railway
+		building_infres_coal_mine
 	}
 
 	extension_building_types = {
 		building_iron_mine
 		building_lead_mine
-
 		building_infres_iron_mine
 		building_infres_lead_mine
 	}
@@ -50,7 +50,6 @@ TRY_REPLACE:company_kaiping_mining = {
 					is_building_type = building_coal_mine
 					is_building_type = building_infres_coal_mine
 				}
-
 				level >= 5
 			}
 		}
@@ -74,6 +73,16 @@ TRY_REPLACE:company_kaiping_mining = {
 
 	ai_construction_targets = {
 		building_coal_mine = {
+			level = 5
+			state_trigger = {
+				OR = {
+					state_region = s:STATE_BEIJING
+					state_region = s:STATE_ZHILI
+				}
+				is_incorporated = yes
+			}
+		}
+		building_infres_coal_mine = {
 			level = 5
 			state_trigger = {
 				OR = {
